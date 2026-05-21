@@ -1,423 +1,685 @@
+
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>بورصة العراق العالمية | التداول الاحترافي</title>
-    <meta name="theme-color" content="#FFD700">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="google-adsense-account" content="ca-pub-7915631449697284">
-    <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بورصة العراق الشاملة | IQGEX</title>
+    <meta name="description" content="أسعار السوق المحلي للعملات والذهب والنفط بشكل لحظي">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%22%2C%22short_name%22%3A%22IQGEX%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000%22%2C%22theme_color%22%3A%22%23D4AF37%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fi.postimg.cc%2FfRPdGcf5%2Fmacaron-1773097725261-edit-1622017595952679.jpg%22%2C%22sizes%22%3A%22512x512%22%7D%5D%7D">
+    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+    <script src="https://s3.tradingview.com/tv.js"></script>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
-        body{background:radial-gradient(circle at 20% 30%, #0a0a2a, #000000);color:#fff;font-family:'Kufam',sans-serif;direction:rtl;padding-bottom:70px;overflow-x:hidden}
-        
-        .glass-card, .foreign-row, .modal, .sidebar, .viewport, .city-box, .price-display, .countries-bar, .bubble-popup{backdrop-filter:blur(12px)}
-        .glass-card{background:rgba(15,15,30,0.85);border:1px solid rgba(255,215,0,0.25);border-radius:24px;padding:18px 10px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.4),0 0 15px rgba(255,215,0,0.15);transition:all 0.3s ease}
-        .glass-card:hover{transform:translateY(-5px);border-color:rgba(255,215,0,0.6);box-shadow:0 15px 40px rgba(0,0,0,0.5),0 0 25px rgba(255,215,0,0.3)}
-        .foreign-row{background:rgba(15,15,30,0.85);border:1px solid rgba(255,215,0,0.2);border-radius:24px;padding:15px;margin-bottom:12px;transition:all 0.3s ease}
-        .foreign-row:hover{transform:translateX(-5px);border-color:rgba(255,215,0,0.5);box-shadow:0 5px 20px rgba(255,215,0,0.2)}
-        .stock-banner{position:fixed;top:0;width:100%;z-index:1000;background:linear-gradient(90deg,#FFD700,#FFA500,#FFD700);color:#000;padding:12px 54px 12px 12px;text-align:center;font-weight:900;font-size:clamp(14px,4vw,16px);animation:bg 3s infinite,goldShine 2s ease-in-out infinite}
-        @keyframes bg{0%,100%{box-shadow:0 4px 20px rgba(255,215,0,0.6)}50%{box-shadow:0 4px 34px rgba(255,215,0,1)}}
-        @keyframes goldShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-        .menu-btn{position:fixed;top:10px;right:10px;z-index:1001;font-size:22px;color:#000;cursor:pointer;background:linear-gradient(45deg,#FFD700,#FFA500);padding:10px 12px;border-radius:14px;box-shadow:0 5px 20px rgba(255,215,0,0.6);transition:0.1s transform}
-        .menu-btn:active{transform:scale(0.92)}
-        .mini-time{position:fixed;top:52px;right:14px;z-index:1000;font-family:'Orbitron';font-size:11px;color:#FFD700;opacity:0.9;background:rgba(0,0,0,0.5);padding:4px 10px;border-radius:20px}
-        .sidebar{position:fixed;top:0;right:-300px;width:270px;max-width:80%;height:100%;background:rgba(10,10,30,0.95);z-index:2000;transition:0.3s ease-in-out;padding-top:65px;border-left:2px solid #FFD700;box-shadow:-20px 0 50px rgba(0,0,0,0.8);backdrop-filter:blur(20px)}
-        .sidebar.active{right:0}
-        .menu-item{padding:14px 20px;color:#FFD700;border-bottom:1px solid rgba(255,215,0,0.12);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:space-between;transition:0.2s}
-        .menu-item:hover{background:rgba(255,215,0,0.12);padding-right:25px}
-        .menu-item:active{transform:scale(0.98)}
-        .menu-close{position:absolute;top:12px;left:12px;background:rgba(0,0,0,0.6);border:1px solid rgba(255,215,0,0.5);color:#FFD700;font-family:'Orbitron';font-size:12px;padding:6px 14px;border-radius:25px;cursor:pointer;transition:0.1s}
-        .menu-close:active{transform:scale(0.94)}
-        .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:1500}
-        .wrapper{padding:15px;margin-top:55px}
-        .logo-section{text-align:center;margin:2px 0 0 0;position:relative}
-        .logo-wrap{position:relative;display:inline-block}
-        .logo-img{width:240px;max-width:50vw;height:auto;border-radius:50%;animation:lionPulse 6s ease-in-out infinite;filter:drop-shadow(0 0 50px rgba(255,215,0,1)) drop-shadow(0 0 30px rgba(255,165,0,0.8));cursor:pointer;transition:0.1s transform}
-        .logo-img:active{transform:scale(0.97)}
-        @keyframes lionPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 50px rgba(255,215,0,1)) drop-shadow(0 0 30px rgba(255,165,0,0.8))}50%{transform:scale(1.03);filter:drop-shadow(0 0 70px rgba(255,215,0,1.3)) drop-shadow(0 0 50px rgba(255,165,0,1))}}
-        .logo-ring{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:280px;max-width:60vw;height:280px;max-height:60vw;border:4px solid rgba(255,215,0,0.4);border-radius:50%;animation:ringGlow 3s ease-in-out infinite}
-        @keyframes ringGlow{0%,100%{border-color:rgba(255,215,0,0.2);box-shadow:0 0 10px rgba(255,215,0,0.3)}50%{border-color:rgba(255,215,0,0.8);box-shadow:0 0 30px rgba(255,215,0,0.6)}}
-        .title-trigger{color:#FFD700;font-size:clamp(18px,5vw,24px);cursor:pointer;font-family:'Orbitron';padding:12px 20px;background:rgba(0,0,0,0.65);border-radius:18px;border:2px solid rgba(255,215,0,0.65);display:inline-block;transition:0.1s}
-        .title-trigger:active{transform:scale(0.96)}
-        .section-title{color:#00FF88;margin:20px 0 12px 0;border-right:5px solid #00FF88;padding-right:14px;font-size:clamp(18px,4.5vw,22px);text-shadow:0 0 5px rgba(0,255,136,0.3)}
-        .countries-bar{width:100%;background:rgba(20,20,40,0.7);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,0.3);border-radius:50px;padding:8px 4px;margin:15px 0 20px 0}
-        .countries-scroll{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 8px}
-        .country-item{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:70px;padding:8px 0;background:rgba(255,255,255,0.05);border-radius:40px;cursor:pointer;transition:0.1s}
-        .country-item:active{transform:scale(0.94)}
-        .country-item.active{background:linear-gradient(145deg,#FFD700,#FFA500);box-shadow:0 0 20px #FFD700}
-        .country-item.active span{color:black !important}
-        .live-rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-        .city-label{font-size:clamp(18px,4.5vw,22px);color:#ddd;margin-bottom:10px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
-        .kurd-flag{width:42px;height:30px;display:inline-block;background:linear-gradient(#ED2024 33%,#FFF 33% 66%,#278E3C 66%);position:relative;border:1px solid #333;border-radius:4px;margin-left:8px}
-        .kurd-flag::after{content:'☀️';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px}
-        .p-sell{font-size:clamp(28px,8vw,38px);color:#00FF88;font-family:'Orbitron';font-weight:900;position:relative;text-shadow:0 0 5px rgba(0,255,136,0.3)}
-        .p-buy{font-size:clamp(18px,6vw,26px);color:#ff4757;font-family:'Orbitron';font-weight:900;margin-top:6px;text-shadow:0 0 5px rgba(255,71,87,0.3)}
-        .trend-indicator{position:absolute;top:6px;right:6px;font-size:14px;padding:4px 10px;border-radius:12px;font-weight:900}
-        .trend-up{background:#00FF88;color:#000;box-shadow:0 0 10px #00FF88}
-        .trend-down{background:#ff4757;color:#fff;box-shadow:0 0 10px #ff4757}
-        .trend-same{background:#FFD700;color:#000}
-        .fx-top-info{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:8px}
-        .fx-flag-wrap{display:flex;align-items:center;gap:10px}
-        .fx-flag-icon{font-size:32px}
-        .fx-name-text{font-weight:900;font-size:18px;color:#fff}
-        .fx-key-label{font-family:'Orbitron';font-size:12px;color:#FFD700}
-        .fx-prices-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-        .fx-box{background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:12px 5px;text-align:center}
-        .fx-label{font-size:11px;color:#aaa;margin-bottom:6px}
-        .fx-val{font-family:'Orbitron';font-weight:900;font-size:clamp(18px,5.5vw,26px);white-space:nowrap}
-        .fx-sell .fx-val{color:#00FF88}
-        .fx-buy .fx-val{color:#ff4757}
-        .modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:95%;max-width:540px;max-height:90vh;overflow-y:auto;background:rgba(10,10,30,0.98);padding:22px;border:2px solid rgba(255,215,0,0.55);z-index:1600;border-radius:28px;backdrop-filter:blur(20px)}
-        .admin-input{width:100%;background:#000;border:2px solid rgba(255,215,0,0.2);color:#FFD700;padding:12px;margin:8px 0;text-align:center;font-size:16px;border-radius:20px;font-family:'Orbitron';font-weight:900}
-        .btn{border:none;font-weight:900;border-radius:20px;cursor:pointer;padding:14px;width:100%;font-size:16px;margin:8px 0;font-family:'Orbitron';transition:0.05s transform}
-        .btn:active{transform:scale(0.96)}
-        .btn-green{background:linear-gradient(45deg,#00FF88,#00CC66);color:#000;box-shadow:0 0 15px rgba(0,255,136,0.3)}
-        .btn-yellow{background:linear-gradient(45deg,#FFD700,#FFC107);color:#000}
-        .btn-red{background:linear-gradient(45deg,#FF4444,#CC0000);color:#fff}
-        .btn-update{background:linear-gradient(45deg,#FFD700,#FFA500);color:#000}
-        .bubble-popup{position:fixed;top:120px;left:50%;transform:translateX(-50%) scale(0.9);background:rgba(0,0,0,0.85);backdrop-filter:blur(15px);border:1px solid rgba(255,215,0,0.6);border-radius:60px;padding:12px 30px;color:#FFD700;opacity:0;transition:0.3s;z-index:3000;font-weight:bold}
-        .bubble-popup.show{opacity:1;transform:translateX(-50%) scale(1)}
-        .ad-bottom-fixed{position:fixed;bottom:0;left:0;width:100%;text-align:center;z-index:999;background:transparent}
-        @media (max-width:600px){.country-item{min-width:55px;padding:6px 0}}
-        .calc-section-title{color:#FFD700;font-size:14px;margin:15px 0 10px 0;border-bottom:1px solid rgba(255,215,0,0.2);padding-bottom:5px}
-        .viewport{position:relative;width:100%;height:460px;background:#050505;border-radius:40px;border:2px solid rgba(255,215,0,0.5);overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,0.8);margin:15px 0}
-        #candleCanvas{position:absolute;width:100%;height:100%;z-index:1;background:#050505;cursor:crosshair}
-        .city-box{position:absolute;top:15px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,#fff7ad 0%,#ffd700 20%,#b8860b 50%,#ffd700 80%,#fff7ad 100%);color:#000;padding:8px 35px;border-radius:50px;font-weight:900;font-size:18px;z-index:50;box-shadow:0 10px 30px rgba(255,215,0,0.6);display:flex;align-items:center;gap:12px;transition:all 0.9s cubic-bezier(0.175,0.885,0.32,1.275)}
-        .price-line{position:absolute;width:100%;height:3px;z-index:40;transition:top 2.5s cubic-bezier(0.4,0,0.2,1)}
-        .line-green{border-top:3px solid #00ff88;filter:drop-shadow(0 0 15px #00ff88)}
-        .line-red{border-top:3px solid #ff4444;filter:drop-shadow(0 0 15px #ff4444)}
-        .price-display{background:rgba(0,0,0,0.95);border:2px solid #ffd700;padding:4px 12px;border-radius:12px;margin-right:20px;transform:translateY(-50%);transition:all 0.6s ease}
-        .price-text{font-family:'Orbitron';font-size:20px;font-weight:900}
-        .particle{position:absolute;width:5px;height:5px;background:#ffd700;border-radius:50%;pointer-events:none;z-index:60}
-        @keyframes explode-stars{0%{transform:translate(0,0) scale(1.5);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
-        .entry-hide{opacity:0;transform:translateY(-50%) scale(0.5) blur(15px)}
-        .crosshair-h{position:absolute;height:1px;background:rgba(255,215,0,0.5);pointer-events:none;z-index:45}
-        .crosshair-v{position:absolute;width:1px;background:rgba(255,215,0,0.5);pointer-events:none;z-index:45}
-        .price-notification{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.9);backdrop-filter:blur(10px);border:2px solid #FFD700;border-radius:50px;padding:12px 25px;z-index:2000;font-family:'Orbitron';font-weight:900;font-size:16px;display:flex;align-items:center;gap:12px;opacity:0;transition:0.3s;pointer-events:none}
-        .price-notification.show{opacity:1;animation:notifFlash 0.5s ease}
-        @keyframes notifFlash{0%{transform:translateX(-50%) scale(0.8)}80%{transform:translateX(-50%) scale(1.05)}100%{transform:translateX(-50%) scale(1)}}
-        .normal-calc-box{background:rgba(0,0,0,0.5);border:1px solid rgba(255,215,0,0.3);border-radius:15px;padding:12px;text-align:center}
-        .normal-calc-value{font-family:'Orbitron';font-size:28px;font-weight:900;color:#FFD700}
-        iframe,object,embed{display:none}
-        .bubble-effect{position:fixed;width:30px;height:30px;background:radial-gradient(circle, rgba(255,215,0,0.8), rgba(255,165,0,0.4));border-radius:50%;pointer-events:none;z-index:10000;animation:bubblePop 0.4s ease-out forwards}
-        @keyframes bubblePop{0%{transform:scale(0.5);opacity:0.8}100%{transform:scale(2);opacity:0}}
-        .update-notification{position:fixed;top:100px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;padding:12px 25px;border-radius:50px;z-index:2001;font-family:'Orbitron';font-weight:900;font-size:14px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 0 30px rgba(255,215,0,0.8);animation:updatePulse 0.5s ease}
-        @keyframes updatePulse{0%{transform:translateX(-50%) scale(0.9)}100%{transform:translateX(-50%) scale(1)}}
+        :root { --gold: #D4AF37; --green: #00FF88; --red: #ff4757; --dark: #000; --card: #0c0c0c; --blue: #00a8ff; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Reem Kufi', sans-serif; background: var(--dark); color: #fff; margin: 0; padding-bottom: 80px; scroll-behavior: smooth; font-size: 16px; }
+        .main-header { padding: 15px; background: #050505; border-bottom: 2px solid var(--gold); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        .logo-box { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+        .logo-img { width: 55px; height: 55px; border: 2px solid var(--gold); border-radius: 12px; object-fit: cover; }
+        .header-btns { display: flex; align-items: center; gap: 10px; }
+        .lang-btn, .menu-btn { background: #111; border: 1px solid var(--gold); color: var(--gold); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-family: 'Orbitron'; transition: 0.3s; font-size: 16px; }
+        .lang-btn:hover, .menu-btn:hover { background: var(--gold); color: #000; }
+        #status-tag { font-size: 12px; margin: 0; }
+        .section { padding: 25px 15px; max-width: 1200px; margin: 0 auto; border-bottom: 1px solid #1a1a1a; }
+        .section-title { font-size: 34px; color: var(--gold); margin-bottom: 20px; border-right: 6px solid var(--gold); padding-right: 15px; display: flex; align-items: center; gap: 10px; }
+        .chart-box { height: 400px; border-radius: 15px; overflow: hidden; border: 1px solid #222; margin-bottom: 20px; background: #0a0a0a; padding: 10px; position: relative; }
+        .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; }
+        .card { background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(12,12,12,0.9) 100%); backdrop-filter: blur(10px); padding: 20px; border-radius: 18px; text-align: center; border: 1px solid rgba(212,175,55,0.3); box-shadow: 0 8px 32px 0 rgba(212,175,55,0.15); transition: 0.3s; font-size: 18px; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px 0 rgba(212,175,55,0.3); border: 1px solid var(--gold); }
+        .card .val { font-family: 'Orbitron'; font-size: 22px; background: linear-gradient(90deg, var(--green), #00ffaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; margin-top: 8px; text-shadow: 0 0 20px rgba(0,255,136,0.5); }
+        .card .val.red { background: linear-gradient(90deg, var(--red), #ff6b7a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 20px rgba(255,71,87,0.5); }
+        .oil-item { background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, rgba(12,12,12,0.9) 100%); backdrop-filter: blur(10px); padding: 16px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-right: 5px solid var(--gold); font-size: 18px; transition: 0.3s; }
+        .oil-item:hover { border-right-color: #fff; }
+        .oil-item b { font-size: 20px; }
+        .oil-item .val { font-size: 26px; font-weight: bold; color: var(--gold); }
+        .japanese-candle { display: flex; justify-content: center; align-items: center; margin: 15px 0; gap: 8px; }
+        .candle { width: 22px; height: 55px; background: #D4AF37; border-radius: 6px; position: relative; box-shadow: 0 0 15px #D4AF37; }
+        .candle::before, .candle::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 2px; background: #D4AF37; }
+        .candle::before { top: -18px; height: 18px; }
+        .candle::after { bottom: -18px; height: 18px; }
+        .flame { font-size: 36px; animation: flicker 1.5s infinite alternate; color: #ff8c00; text-shadow: 0 0 15px #ff8c00; }
+        @keyframes flicker { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.3) translateY(-3px); opacity: 1; } }
+        .binance-banner { background: linear-gradient(135deg, rgba(240,185,11,0.1) 0%, rgba(12,12,12,0.9) 100%); backdrop-filter: blur(10px); border: 2px solid #F0B90B; border-radius: 20px; padding: 25px; margin-top: 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .binance-logo { width: 60px; height: 60px; }
+        .binance-btn { background: #F0B90B; color: #000; padding: 16px 35px; border-radius: 12px; font-weight: bold; font-size: 30px; text-decoration: none; transition: 0.3s; display: inline-block; }
+        .binance-btn:hover { background: #fff; transform: scale(1.05); }
+        #side-menu { position: fixed; top: 0; right: -320px; width: 300px; height: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(15px); border-left: 2px solid var(--gold); z-index: 2001; transition: 0.3s; padding: 25px; overflow-y: auto; }
+        #side-menu.open { right: 0; }
+        #side-menu h3 { font-size: 24px; color: var(--gold); }
+        #side-menu ul li a { font-size: 20px; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2002; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-content { background: rgba(17,17,17,0.95); backdrop-filter: blur(15px); padding: 25px; border-radius: 15px; border: 1px solid var(--gold); max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; font-size: 18px; }
+        .modal-content h3 { color: var(--gold); }
+        .modal-close { background: var(--red); border: none; padding: 8px 20px; border-radius: 8px; color: #fff; cursor: pointer; margin-top: 15px; font-size: 18px; }
+        #admin-panel { display: none; position: fixed; inset: 2%; background: rgba(10,10,10,0.95); backdrop-filter: blur(15px); border: 2px solid var(--gold); padding: 25px; z-index: 2000; border-radius: 25px; overflow-y: auto; }
+        .admin-group { background: #111; padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #222; }
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .in-field { width: 100%; padding: 14px; background: #000; border: 1px solid #333; color: var(--green); border-radius: 8px; text-align: center; font-family: 'Orbitron'; }
+        .btn-mode { padding: 14px; font-size: 18px; }
+        .save-btn { font-size: 22px; padding: 20px; }
+        .notification { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #222; color: var(--gold); padding: 14px 30px; border-radius: 30px; border: 1px solid var(--gold); opacity: 0; transition: opacity 0.4s; z-index: 3000; font-family: 'Orbitron'; font-size: 18px; }
+        .notification.show { opacity: 1; }
+        @media (max-width: 768px) { .section-title { font-size: 26px; } .card .val { font-size: 18px; } }
     </style>
 </head>
 <body>
+    <header class="main-header">
+        <div class="logo-box" id="logo-btn">
+            <img src="https://i.postimg.cc/fRPdGcf5/macaron-1773097725261-edit-1622017595952679.jpg" class="logo-img" alt="IQGEX Logo">
+            <div>
+                <div style="color:var(--gold); font-size:20px; font-weight:900;" data-lang="title">بورصة العراق العالمية</div>
+                <div id="status-tag" style="font-size:12px; color:var(--green);" data-lang="status">● اتصال تلقائي فعال</div>
+            </div>
+        </div>
+        <div class="header-btns">
+            <div id="last-update" style="font-size:15px; font-family: 'Orbitron';">--:--:--</div>
+            <button class="lang-btn" onclick="toggleLang()">AR / EN</button>
+            <button class="menu-btn" onclick="openMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
 
-<div class="menu-btn" onclick="bubbleClick(event);toggleMenu()">☰</div>
-<div class="stock-banner">🇮🇶 بُورْصَة العِرَاق العَالَمِيَّة | <span style="font-family:Orbitron;">Iraq Stock Exchange</span> | PRO</div>
-<div class="mini-time" id="miniTopTime">آخر تحديث: -</div>
+    <div id="side-menu">
+        <button class="close-btn" onclick="closeMenu()">&times;</button>
+        <h3 data-lang="menu_title">القائمة</h3>
+        <ul>
+            <li><a href="#" onclick="showModal('about')"><i class="fas fa-info-circle"></i> <span data-lang="menu_about">من نحن</span></a></li>
+            <li><a href="#" onclick="showModal('disclaimer')"><i class="fas fa-exclamation-triangle"></i> <span data-lang="menu_disclaimer">إخلاء المسؤولية</span></a></li>
+            <li><a href="#" onclick="showModal('contact')"><i class="fas fa-headset"></i> <span data-lang="menu_contact">تواصل معنا</span></a></li>
+            <li><a href="https://t.me/Borsa_Iraq_exchange" target="_blank"><i class="fab fa-telegram"></i> <span data-lang="menu_telegram">قناة التليغرام</span></a></li>
+            <li><a href="#" onclick="shareApp()"><i class="fas fa-share-alt"></i> <span data-lang="menu_share">مشاركة التطبيق</span></a></li>
+        </ul>
+    </div>
 
-<div class="sidebar" id="sidebar">
-    <div class="menu-close" onclick="bubbleClick(event);toggleMenu()">✕</div>
-    <div class="menu-item" onclick="bubbleClick(event);openCalc()"><span>🖩 حاسبة الصرف</span><span>›</span></div>
-    <div class="menu-item" onclick="bubbleClick(event);openNormalCalc()"><span>🧮 حاسبة عادية</span><span>›</span></div>
-    <div class="menu-item" onclick="bubbleClick(event);window.open('https://t.me/Borsa_Iraq_exchange','_blank')" style="color:#00FF88"><span>📢 قناة تليجرام</span><span>↗</span></div>
-    <div class="menu-item" onclick="bubbleClick(event);shareApp()"><span>📤 مشاركة التطبيق</span><span>↗</span></div>
-</div>
+    <div id="modal-about" class="modal"><div class="modal-content"><h3 data-lang="about_title">من نحن</h3><p data-lang="about_text">بورصة العراق العالمية الأولى هي منصة متخصصة في عرض أسعار السوق المحلي للعملات والذهب والنفط بشكل لحظي.</p><button class="modal-close" onclick="closeModal('about')" data-lang="close">إغلاق</button></div></div>
+    <div id="modal-disclaimer" class="modal"><div class="modal-content"><h3 data-lang="disclaimer_title">إخلاء المسؤولية</h3><p data-lang="disclaimer_text">جميع الأسعار والبيانات المقدمة في هذا التطبيق هي لأغراض معلوماتية فقط.</p><button class="modal-close" onclick="closeModal('disclaimer')" data-lang="close">إغلاق</button></div></div>
+    <div id="modal-contact" class="modal"><div class="modal-content"><h3 data-lang="contact_title">تواصل معنا</h3><p data-lang="contact_text">للاستفسارات والدعم الفني عبر التليغرام:</p><a href="https://t.me/Borsa_Iraq_exchange" target="_blank" style="color:var(--blue);">https://t.me/Borsa_Iraq_exchange</a><br><br><button class="modal-close" onclick="closeModal('contact')" data-lang="close">إغلاق</button></div></div>
 
-<div class="overlay" id="overlay" onclick="closeAll()"></div>
+    <div id="admin-panel">
+        <h2 style="color:var(--gold); text-align:center;" data-lang="admin_title">لوحة التحكم والتحويل</h2>
+        <div class="admin-group">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <button class="btn-mode btn-auto" onclick="setDollarMode('auto')" data-lang="btn_auto_dollar">دولار: آلي</button>
+                <button class="btn-mode btn-manual" onclick="setDollarMode('manual')" data-lang="btn_manual_dollar">دولار: يدوي</button>
+            </div>
+            <p id="dollar-mode-text" style="text-align:center; font-size:15px; color:var(--gold);">الدولار: تلقائي 🟢</p>
+            <div id="dollar-auto-extra" style="margin-top:10px;">
+                <label data-lang="add_on_server">➕ إضافة على سعر السيرفر (د.ع)</label>
+                <input type="number" id="dollar-auto-add" class="in-field" value="0" step="100" placeholder="زيادة ثابتة" min="0">
+            </div>
+            <div id="dollar-manual-fields" style="display:none; margin-top:10px;">
+                <div class="admin-grid">
+                    <input type="number" id="in-usd-sell" class="in-field" placeholder="سعر البيع اليدوي" min="0">
+                    <input type="number" id="in-usd-buy" class="in-field" placeholder="سعر الشراء اليدوي" min="0">
+                </div>
+            </div>
+        </div>
+        <div class="admin-group">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <button class="btn-mode btn-auto" onclick="setGoldMode('auto')" data-lang="btn_auto_gold">ذهب: آلي</button>
+                <button class="btn-mode btn-manual" onclick="setGoldMode('manual')" data-lang="btn_manual_gold">ذهب: يدوي</button>
+            </div>
+            <p id="gold-mode-text" style="text-align:center; font-size:15px; color:var(--gold);">الذهب: تلقائي 🟢</p>
+            <div id="gold-manual-fields" style="display:none; margin-top:10px;">
+                <div class="admin-grid">
+                    <input type="number" id="in-v24" class="in-field" placeholder="مثقال 24" min="0">
+                    <input type="number" id="in-v21" class="in-field" placeholder="مثقال 21" min="0">
+                    <input type="number" id="in-v18" class="in-field" placeholder="مثقال 18" min="0">
+                    <input type="number" id="in-coin" class="in-field" placeholder="الليرة" min="0">
+                </div>
+            </div>
+        </div>
+        <div class="admin-group">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <button class="btn-mode btn-auto" onclick="setOilMode('auto')" data-lang="btn_auto_oil">نفط: آلي</button>
+                <button class="btn-mode btn-manual" onclick="setOilMode('manual')" data-lang="btn_manual_oil">نفط: يدوي</button>
+            </div>
+            <p id="oil-mode-text" style="text-align:center; font-size:15px; color:var(--gold);">النفط: تلقائي 🟢</p>
+            <div id="oil-manual-fields" style="display:none; margin-top:10px;">
+                <div class="admin-grid">
+                    <input type="number" id="in-brent" class="in-field" placeholder="برنت" step="0.01" min="0">
+                    <input type="number" id="in-wti" class="in-field" placeholder="WTI" step="0.01" min="0">
+                    <input type="number" id="in-diesel" class="in-field" placeholder="ديزل" step="0.01" min="0">
+                    <input type="number" id="in-gasoline" class="in-field" placeholder="بنزين" step="0.01" min="0">
+                    <input type="number" id="in-natgas" class="in-field" placeholder="غاز طبيعي" step="0.01" min="0">
+                    <input type="number" id="in-heating" class="in-field" placeholder="زيت تدفئة" step="0.01" min="0">
+                </div>
+            </div>
+        </div>
+        <button onclick="saveAdmin()" class="save-btn" data-lang="save_btn">حفظ الإعدادات</button>
+        <button onclick="resetAllSettings()" class="save-btn" style="background:#444; margin-top:5px;">إعادة تعيين إلى الوضع التلقائي</button>
+        <button onclick="document.getElementById('admin-panel').style.display='none'" class="save-btn" style="background:#333; margin-top:5px;" data-lang="cancel_btn">إلغاء</button>
+    </div>
 
-<div class="modal" id="calcBS">
-    <h3 style="color:#FFD700; text-align:center; margin-bottom:15px">🖩 حاسبة الصرف المفصلة</h3>
-    <div class="calc-section-title">💵 تحويل الدولار إلى دينار</div>
-    <div style="text-align:center; margin-bottom:10px"><input type="number" id="usd-in" class="admin-input" placeholder="أدخل مبلغ الدولار $" oninput="doBSCalc()"></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;">
-        <div class="glass-card" style="padding:10px"><span style="color:#00FF88; font-size:11px">سعر البيع</span><div id="res-s" style="color:#00FF88; font-size:22px; font-family:'Orbitron';font-weight:900">0</div></div>
-        <div class="glass-card" style="padding:10px"><span style="color:#ff4757; font-size:11px">سعر الشراء</span><div id="res-b" style="color:#ff4757; font-size:22px; font-family:'Orbitron';font-weight:900">0</div></div>
-    </div>
-    <div class="calc-section-title">💰 تحويل الدينار إلى دولار</div>
-    <div style="text-align:center; margin-bottom:10px"><input type="number" id="iqd-in" class="admin-input" placeholder="أدخل مبلغ الدينار IQD" oninput="doRevBSCalc()"></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:15px;">
-        <div class="glass-card" style="padding:10px"><span style="color:#00FF88; font-size:11px">بالدولار (بيع)</span><div id="res-usd-s" style="color:#00FF88; font-size:20px; font-family:'Orbitron';font-weight:900">0</div></div>
-        <div class="glass-card" style="padding:10px"><span style="color:#ff4757; font-size:11px">بالدولار (شراء)</span><div id="res-usd-b" style="color:#ff4757; font-size:20px; font-family:'Orbitron';font-weight:900">0</div></div>
-    </div>
-    <button class="btn btn-red" onclick="bubbleClick(event);closeAll()">إغلاق</button>
-</div>
-
-<div class="modal" id="normalCalcModal">
-    <h3 style="color:#FFD700; text-align:center; margin-bottom:15px">🧮 الحاسبة العادية</h3>
-    <div class="glass-card" style="padding:15px">
-        <input type="number" id="num1" class="admin-input" placeholder="الرقم الأول" style="margin-bottom:10px">
-        <select id="operator" class="admin-input" style="margin-bottom:10px"><option value="+">+ جمع</option><option value="-">- طرح</option><option value="*">× ضرب</option><option value="/">÷ قسمة</option></select>
-        <input type="number" id="num2" class="admin-input" placeholder="الرقم الثاني" style="margin-bottom:10px">
-        <button class="btn btn-green" onclick="bubbleClick(event);calculateNormal()">احسب</button>
-        <div class="normal-calc-box" style="margin-top:15px"><div style="color:#aaa">النتيجة</div><div class="normal-calc-value" id="normalResult">0</div></div>
-    </div>
-    <button class="btn btn-red" onclick="bubbleClick(event);closeAll()">إغلاق</button>
-</div>
-
-<div class="modal" id="emergencyModal">
-    <h3 style="color:#FF4444;text-align:center;font-family:Orbitron;font-size:26px">🚨 لوحة التحكم</h3>
-    <div class="glass-card" style="padding:18px;margin:14px 0;text-align:center">
-        <div id="serverInfo" style="font-size:20px;color:#00FF88;font-family:Orbitron;font-weight:900">🟢 الخدمة نشطة</div>
-        <div style="font-size:14px;color:#FFD700;margin-top:8px">المصدر: <span id="fxLastSource">الخادم الرئيسي</span></div>
-        <div id="debugMessage" style="font-size:12px;color:#aaa;margin-top:10px"></div>
-    </div>
-    <div class="glass-card" style="padding:14px;margin-bottom:12px">
-        <div style="color:#FFD700;margin-bottom:10px">📊 إحصائيات التطبيق</div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#aaa">عدد مرات الفتح:</span><span id="visitCounter" style="color:#00FF88;font-family:Orbitron;font-size:22px;font-weight:900">0</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="color:#aaa">آخر فتح:</span><span id="lastVisit" style="color:#FFD700;font-size:12px">-</span></div>
-        <button class="btn btn-update" style="margin-top:10px;padding:8px" onclick="bubbleClick(event);resetCounter()">إعادة تعيين</button>
-    </div>
-    <div class="glass-card" style="padding:14px;margin-bottom:12px">
-        <div style="color:#FFD700;margin-bottom:10px">💵 الأسعار المحلية</div>
-        <input type="number" id="m-sell" class="admin-input" placeholder="سعر البيع">
-        <input type="number" id="m-buy" class="admin-input" placeholder="سعر الشراء">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn btn-green" onclick="bubbleClick(event);startLiveLocal()">تلقائي</button><button class="btn btn-yellow" onclick="bubbleClick(event);stopLiveLocal()">يدوي</button></div>
-        <button class="btn btn-update" onclick="bubbleClick(event);saveLocalManual()">حفظ</button>
-    </div>
-    <div class="glass-card" style="padding:14px;margin-bottom:12px">
-        <div style="color:#FFD700;margin-bottom:10px">🌍 العملات الأجنبية</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn btn-green" onclick="bubbleClick(event);startLiveForeign()">تلقائي</button><button class="btn btn-yellow" onclick="bubbleClick(event);stopLiveForeign()">يدوي</button></div>
-        <div id="foreignAdminList" style="margin-top:10px"></div>
-        <button class="btn btn-update" onclick="bubbleClick(event);saveForeignManual()">حفظ</button>
-    </div>
-    <div class="glass-card" style="padding:14px;margin-bottom:12px">
-        <div style="color:#FFD700;margin-bottom:10px">🏙️ زيادات المحافظات</div>
-        <div id="citiesAdminList"></div>
-        <button class="btn btn-update" onclick="bubbleClick(event);saveCitiesManual()">حفظ</button>
-    </div>
-    <button class="btn btn-red" onclick="bubbleClick(event);closeAll()">إغلاق</button>
-</div>
-
-<div id="priceNotification" class="price-notification"><span id="notifIcon">📈</span><span id="notifText">السعر الآن</span></div>
-
-<div class="wrapper">
-    <div class="logo-section">
-        <div class="logo-wrap">
-            <div class="logo-ring"></div>
-            <img class="logo-img" id="secretLogo" src="https://i.postimg.cc/fRPdGcf5/macaron-1773097725261-edit-1622017595952679.jpg" alt="logo">
+    <div class="section">
+        <div class="section-title"><span data-lang="dollar_section_title">📊 بورصة العراق السوق العراقيه</span></div>
+        <div class="chart-box"><canvas id="chart-canvas"></canvas></div>
+        <div class="price-grid" style="margin-top:15px;">
+            <div class="card"><span data-lang="sell_label">سعر بيع السوق الـ 100$</span><div class="val red" id="d-usd-sell">152,500</div></div>
+            <div class="card"><span data-lang="buy_label">سعر شراء السوق الـ 100$</span><div class="val" id="d-usd-buy">151,500</div></div>
+            <div class="card"><span data-lang="diff_label">الفرق</span><div class="val" id="d-usd-diff">1,000</div></div>
         </div>
     </div>
-    <div class="title-section" style="text-align:center;margin-top:10px"><div class="title-trigger" onclick="bubbleClick(event)">بُورْصَة العِرَاق العَالَمِيَّة</div></div>
-    
-    <div class="viewport" id="viewport">
-        <canvas id="candleCanvas"></canvas>
-        <div id="particle-field"></div>
-        <div class="city-box" id="cityContainer"><span id="flagIcon">🇮🇶</span><span id="cityName">بغداد</span></div>
-        <div id="sellLine" class="price-line line-green" style="top:35%"><div class="price-display" id="sellBox"><span class="price-text" style="color:#00ff88" id="sellVal">153,200</span><span style="font-size:10px;color:#ffd700;margin-right:8px">SELL</span></div></div>
-        <div id="buyLine" class="price-line line-red" style="top:55%"><div class="price-display" id="buyBox"><span class="price-text" style="color:#ff4444" id="buyVal">152,800</span><span style="font-size:10px;color:#ffd700;margin-right:8px">BUY</span></div></div>
+
+    <div class="section">
+        <div class="section-title"><span data-lang="gold_section_title">📊 شمعة الذهب العالمية (GOLD)</span></div>
+        <div id="chart-gold" class="chart-box"></div>
+        <div class="price-grid">
+            <div class="card"><span data-lang="gold24">مثقال عيار 24</span><div class="val" id="d-v24">--</div></div>
+            <div class="card"><span data-lang="gold21">مثقال عيار 21</span><div class="val" id="d-v21">--</div></div>
+            <div class="card"><span data-lang="gold18">مثقال عيار 18</span><div class="val" id="d-v18">--</div></div>
+            <div class="card"><span data-lang="gold_lira">الليرة الذهب</span><div class="val" id="d-coin">--</div></div>
+            <div class="card"><span data-lang="global_ounce">🥇 الذهب عالمياً (أونصة)</span><div class="val" id="global-gold-ounce">-- $</div></div>
+        </div>
     </div>
-    
-    <div class="countries-bar"><div class="countries-scroll" id="countryBar"></div></div>
-    <div class="bubble-popup" id="countryBubble"><span id="bubbleMessage"></span></div>
-    <div class="section-title">📍 أسعار المحافظات</div>
-    <div class="live-rates" id="ratesGrid"></div>
-    <div class="section-title">🌍 العملات الأجنبية</div>
-    <div id="foreignList"></div>
-</div>
 
-<div class="ad-bottom-fixed"><ins class="adsbygoogle" style="display:inline-block; width:320px; height:50px" data-ad-client="ca-pub-7915631449697284" data-ad-slot="8806179716"></ins></div>
+    <div class="section">
+        <div class="section-title"><span data-lang="oil_section_title">📊 شمعة النفط الخام (BRENT)</span></div>
+        <div id="chart-oil" class="chart-box"></div>
+        <div class="oil-item"><b data-lang="brent">خام برنت العالمي</b><div class="val" id="p-brent">-- $</div></div>
+        <div class="japanese-candle">
+            <div class="candle"></div>
+            <span class="flame">🔥</span>
+            <span style="color:var(--gold); margin:0 12px; font-size:16px;">IQGEX</span>
+            <span class="flame">🔥</span>
+            <div class="candle"></div>
+        </div>
+        <div class="oil-item"><b data-lang="wti">خام تكساس WTI</b><div class="val" id="p-wti">-- $</div></div>
+        <div class="oil-item"><b data-lang="diesel">زيت الغاز (ديزل)</b><div class="val" id="p-diesel">-- $</div></div>
+        <div class="oil-item"><b data-lang="gas">بنزين محلي (غالون)</b><div class="val" id="p-gas">-- $</div></div>
+        <div class="japanese-candle">
+            <div class="candle"></div>
+            <span class="flame">🔥</span>
+            <span style="color:var(--gold); margin:0 12px; font-size:16px;">IQGEX</span>
+            <span class="flame">🔥</span>
+            <div class="candle"></div>
+        </div>
+        <div class="oil-item"><b data-lang="nat_gas">الغاز الطبيعي</b><div class="val" id="p-nat">-- $</div></div>
+        <div class="oil-item"><b data-lang="heating_oil">زيت التدفئة</b><div class="val" id="p-heating">-- $</div></div>
+    </div>
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7915631449697284" crossorigin="anonymous"></script>
+    <div class="section">
+        <div class="section-title"><span data-lang="forex_title">💹 أسعار الفوركس</span></div>
+        <div class="price-grid">
+            <div class="card"><span>EUR/USD</span><div class="val" id="p-eurusd">1.0850</div></div>
+            <div class="card"><span>GBP/USD</span><div class="val" id="p-gbpusd">1.2730</div></div>
+        </div>
+        <div class="binance-banner">
+            <img src="https://public.bnbstatic.com/20190405/eb2349c3-b2f8-4a93-a286-8f86a62ea9d8.png" class="binance-logo" alt="Binance">
+            <div class="binance-text">
+                <div style="color:#F0B90B; font-size:22px; font-weight:900;" data-lang="binance_offer"></div>
+                <div style="font-size:16px; color:#aaa;" data-lang="binance_desc">سجل في المنصة واحصل على خصم 20% على رسوم التداول</div>
+            </div>
+            <a href="https://www.binance.com/register?ref=540717885" target="_blank" class="binance-btn" data-lang="binance_btn">سجل الآن</a>
+        </div>
+    </div>
 
-<script>
-    (function(){function loadAd(){try{if(typeof adsbygoogle!=='undefined'){(adsbygoogle=window.adsbygoogle||[]).push({})}}catch(e){}}loadAd();setInterval(loadAd,60000)})();
-    
-    document.addEventListener('contextmenu',e=>e.preventDefault());
-    document.addEventListener('dragstart',e=>e.preventDefault());
-    document.addEventListener('selectstart',e=>e.preventDefault());
-    window.addEventListener('keydown',e=>{if(e.ctrlKey&&(e.key==='u'||e.key==='s'||e.key==='i'||e.key==='j'||e.key==='c'))e.preventDefault();if(e.keyCode===123)e.preventDefault()});
-    
-    // ============= نظام التحديث التلقائي =============
-    let currentVersion = "1.0.0";
-    let updateCheckInterval = null;
-    
-    function checkForUpdate() {
-        fetch('version.json?' + Date.now())
-            .then(res => res.json())
-            .then(data => {
-                if (data.version && data.version !== currentVersion) {
-                    showUpdateNotification(data.version, data.updateMessage || "تحديث جديد متوفر");
-                }
-            })
-            .catch(e => console.log("Update check failed:", e));
-    }
-    
-    function showUpdateNotification(newVersion, message) {
-        let oldNotif = document.getElementById('dynamicUpdateNotif');
-        if(oldNotif) oldNotif.remove();
-        
-        let notif = document.createElement('div');
-        notif.id = 'dynamicUpdateNotif';
-        notif.className = 'update-notification';
-        notif.innerHTML = `🔄 ${message} (v${newVersion}) اضغط للتحديث`;
-        notif.onclick = () => {
-            localStorage.setItem('appVersion', newVersion);
-            window.location.reload();
+    <div id="notification" class="notification">تم تحديث الأسعار بنجاح</div>
+
+    <script>
+        // ---------- Translations ----------
+        const translations = {
+            ar: {
+                title: "بورصة العراق العالمية", status: "● اتصال تلقائي فعال", status_error: "● فشل الاتصال",
+                menu_title: "القائمة", menu_about: "من نحن", menu_disclaimer: "إخلاء المسؤولية", menu_contact: "تواصل معنا", menu_telegram: "قناة التليغرام", menu_share: "مشاركة التطبيق",
+                about_title: "من نحن", about_text: "بورصة العراق العالمية الأولى هي منصة متخصصة في عرض أسعار السوق المحلي للعملات والذهب والنفط بشكل لحظي.",
+                disclaimer_title: "إخلاء المسؤولية", disclaimer_text: "جميع الأسعار والبيانات المقدمة في هذا التطبيق هي لأغراض معلوماتية فقط.",
+                contact_title: "تواصل معنا", contact_text: "للاستفسارات والدعم الفني عبر التليغرام:", close: "إغلاق",
+                admin_title: "لوحة التحكم والتحويل", btn_auto_dollar: "دولار: آلي", btn_manual_dollar: "دولار: يدوي", add_on_server: "➕ إضافة على سعر السيرفر (د.ع)",
+                btn_auto_gold: "ذهب: آلي", btn_manual_gold: "ذهب: يدوي", save_btn: "حفظ الإعدادات", cancel_btn: "إلغاء",
+                btn_auto_oil: "نفط: آلي", btn_manual_oil: "نفط: يدوي",
+                dollar_section_title: "📊 بورصة العراق السوق العراقيه", sell_label: "سعر بيع السوق الـ 100$", buy_label: "سعر شراء السوق الـ 100$", diff_label: "الفرق",
+                gold_section_title: "📊 شمعة الذهب العالمية (GOLD)", gold24: "مثقال عيار 24", gold21: "مثقال عيار 21", gold18: "مثقال عيار 18", gold_lira: "الليرة الذهب", global_ounce: "🥇 الذهب عالمياً (أونصة)",
+                oil_section_title: "📊 شمعة النفط الخام (BRENT)", brent: "خام برنت العالمي", wti: "خام تكساس WTI", diesel: "زيت الغاز (ديزل)", gas: "بنزين محلي (غالون)", nat_gas: "الغاز الطبيعي", heating_oil: "زيت التدفئة",
+                forex_title: "💹 أسعار الفوركس", binance_offer: "", binance_desc: "سجل في المنصة واحصل على خصم 20% على رسوم التداول", binance_btn: "سجل الآن"
+            },
+            en: {
+                title: "Iraq Global Exchange", status: "● Auto Connection Active", status_error: "● Connection Failed",
+                menu_title: "Menu", menu_about: "About Us", menu_disclaimer: "Disclaimer", menu_contact: "Contact", menu_telegram: "Telegram", menu_share: "Share App",
+                about_title: "About Us", about_text: "Iraq Global Exchange is a platform for real-time prices of local market currencies, gold, and oil.",
+                disclaimer_title: "Disclaimer", disclaimer_text: "All prices and data are for informational purposes only.",
+                contact_title: "Contact Us", contact_text: "For support via Telegram:", close: "Close",
+                admin_title: "Control Panel", btn_auto_dollar: "USD: Auto", btn_manual_dollar: "USD: Manual", add_on_server: "➕ Add to server rate (IQD)",
+                btn_auto_gold: "Gold: Auto", btn_manual_gold: "Gold: Manual", save_btn: "Save Settings", cancel_btn: "Cancel",
+                btn_auto_oil: "Oil: Auto", btn_manual_oil: "Oil: Manual",
+                dollar_section_title: "📊 Iraq Local Market", sell_label: "Market Sell $100", buy_label: "Market Buy $100", diff_label: "Spread",
+                gold_section_title: "📊 Gold Candle (GOLD)", gold24: "24K Mithqal", gold21: "21K Mithqal", gold18: "18K Mithqal", gold_lira: "Gold Lira", global_ounce: "🥇 Gold (Ounce)",
+                oil_section_title: "📊 Crude Oil (BRENT)", brent: "Brent Crude", wti: "WTI Crude", diesel: "Diesel", gas: "Gasoline (gallon)", nat_gas: "Natural Gas", heating_oil: "Heating Oil",
+                forex_title: "💹 Forex Rates", binance_offer: "", binance_desc: "Register and get 20% fee discount", binance_btn: "Sign Up Now"
+            }
         };
-        document.body.appendChild(notif);
-        setTimeout(() => {
-            if(notif) notif.style.opacity = '0';
-            setTimeout(() => {if(notif) notif.remove();}, 500);
-        }, 10000);
-    }
-    
-    let savedVersion = localStorage.getItem('appVersion');
-    if(savedVersion) currentVersion = savedVersion;
-    setTimeout(checkForUpdate, 3000);
-    setInterval(checkForUpdate, 300000);
-    // ============= نهاية نظام التحديث =============
-    
-    function bubbleClick(event){
-        let x=event.clientX,y=event.clientY;
-        let bubble=document.createElement('div');
-        bubble.className='bubble-effect';
-        bubble.style.left=(x-15)+'px';
-        bubble.style.top=(y-15)+'px';
-        document.body.appendChild(bubble);
-        setTimeout(()=>bubble.remove(),400);
-    }
-    
-    const _0x5f2=["aHR0cHM6Ly93aWxkLWdyYXNzLWUyNzBib3JzYS1pcmFxLXByb3h5LWJhY2t1cC5zNjMwNDI4NTQud29ya2Vycy5kZXYvcmF0ZXM=","aHR0cHM6Ly9yZXN0bGVzcy1tZWFkb3ctM2VkZGJvcnNhLWlyYXEtcHJveHktbWFpbjIuczYzMDQyODU0LndvcmtlcnMuZGV2L3JhdGVz"];
-    const MAIN_SERVER_CF={url:atob(_0x5f2[0]),backupUrl:atob(_0x5f2[1])};
-    
-    let st={buy:153000,sell:153000,prevSell:153000,trend:'same',lastUpdate:'-'};
-    let localLive=true,foreignLive=true;
-    let foreignMap={},foreignManual={};
-    let cityOffsets={"بغداد":200,"البصره":50,"أربيل":0,"كركوك":60,"السليمانية":75,"دهوك":40,"نينوى":30,"النجف":75,"كربلاء":80};
-    
-    const FX_CURRENCIES=[
-        {key:'EUR',ar:'يورو',flag:'🇪🇺'},{key:'GBP',ar:'باوند',flag:'🇬🇧'},{key:'TRY',ar:'تركي',flag:'🇹🇷'},
-        {key:'IRR',ar:'تومان',flag:'🇮🇷'},{key:'NOK',ar:'نرويجي',flag:'🇳🇴'},{key:'SEK',ar:'سويدي',flag:'🇸🇪'},
-        {key:'JOD',ar:'أردني',flag:'🇯🇴'},{key:'SAR',ar:'سعودي',flag:'🇸🇦'},{key:'AED',ar:'إماراتي',flag:'🇦🇪'},
-        {key:'CAD',ar:'كندي',flag:'🇨🇦'},{key:'AUD',ar:'أسترالي',flag:'🇦🇺'},{key:'CHF',ar:'سويسري',flag:'🇨🇭'},
-        {key:'DKK',ar:'دنماركي',flag:'🇩🇰'},{key:'QAR',ar:'قطري',flag:'🇶🇦'},{key:'KWD',ar:'كويتي',flag:'🇰🇼'}
-    ];
-    
-    let visitCount=0;
-    function initCounter(){try{let saved=localStorage.getItem('appVisitCounter');if(saved)visitCount=parseInt(saved);visitCount++;localStorage.setItem('appVisitCounter',visitCount);localStorage.setItem('lastVisitTime',new Date().toLocaleString('ar-EG'));document.getElementById('visitCounter').innerText=visitCount;document.getElementById('lastVisit').innerText=localStorage.getItem('lastVisitTime')||'-'}catch(e){}}
-    function resetCounter(){try{visitCount=0;localStorage.setItem('appVisitCounter',0);document.getElementById('visitCounter').innerText='0';showBubble('تم إعادة التعيين',1500)}catch(e){}}
-    
-    function showPriceNotification(newPrice,trend){
-        const notif=document.getElementById('priceNotification');if(!notif)return;
-        const icon=trend==='up'?'📈':(trend==='down'?'📉':'➡️');
-        const arrow=trend==='up'?'▲':(trend==='down'?'▼':'●');
-        const color=trend==='up'?'#00FF88':(trend==='down'?'#ff4757':'#FFD700');
-        document.getElementById('notifIcon').innerHTML=icon;
-        document.getElementById('notifText').innerHTML=`${arrow} السعر: ${Math.round(newPrice).toLocaleString()} IQD`;
-        notif.style.borderColor=color;
-        notif.classList.add('show');
-        setTimeout(()=>notif.classList.remove('show'),2500);
-        
-        for(let i=0;i<40;i++){
-            let x=Math.random()*window.innerWidth;
-            let y=Math.random()*window.innerHeight;
-            let star=document.createElement('div');
-            star.className='particle';
-            star.style.width=(Math.random()*8+3)+'px';
-            star.style.height=star.style.width;
-            star.style.background=['#ffd700','#fff','#ff4444','#00ff88','#ffa500'][Math.floor(Math.random()*5)];
-            star.style.left=x+'px';
-            star.style.top=y+'px';
-            star.style.position='fixed';
-            star.style.setProperty('--x',(Math.random()-0.5)*400+'px');
-            star.style.setProperty('--y',(Math.random()-0.5)*400+'px');
-            star.style.animation='explode-stars 0.9s ease-out forwards';
-            document.body.appendChild(star);
-            setTimeout(()=>star.remove(),900);
+
+        // ---------- Global state ----------
+        let currentLang = 'ar';
+        let clicks = 0;
+        let failedAttempts = 0;
+        let adminLockedUntil = 0;
+        const MAX_ATTEMPTS = 3;
+        const LOCKOUT_DURATION = 300000;
+
+        let dollarMode = 'auto';
+        let goldMode = 'auto';
+        let oilMode = 'auto';
+        let dollarAutoAdd = 0;
+        let dollarManualSell = 152500;
+        let dollarManualBuy = 151500;
+        let goldManual = { v24: 0, v21: 0, v18: 0, coin: 0 };
+        let oilManual = { brent: 0, wti: 0, diesel: 0, gasoline: 0, natgas: 0, heating: 0 };
+        let rates = { usdSell: 152500, usdBuy: 151500 };
+        let chart = null;
+        const OIL_WORKER_URL = 'https://oil-price-proxy.s63042854.workers.dev';
+        const USD_SERVERS = [
+            "https://wild-grass-e270borsa-iraq-proxy-backup.s63042854.workers.dev/rates",
+            "https://restless-meadow-3eddborsa-iraq-proxy-main2.s63042854.workers.dev/rates"
+        ];
+        let connectionAlive = true;
+        let priceHistory = [];
+
+        // ---------- Utility ----------
+        function showNotification(text) {
+            const n = document.getElementById('notification');
+            n.innerText = text;
+            n.classList.add('show');
+            setTimeout(() => n.classList.remove('show'), 3000);
         }
-    }
-    
-    function formatNumber(value,currencyKey){
-        if(value==='-'||value===undefined)return '-';
-        let num=parseFloat(value);
-        if(isNaN(num))return '-';
-        if(currencyKey==='TRY'||currencyKey==='IRR')return Math.round(num).toString();
-        return Math.round(num).toLocaleString();
-    }
-    
-    let candleData=[],volumeData=[],lastPrice=153000;
-    function generateNewCandle(currentPrice){
-        const change=(currentPrice-lastPrice)/lastPrice;
-        const volatility=Math.abs(change)+0.003;
-        const open=lastPrice;
-        const close=currentPrice;
-        let high=Math.max(open,close)+(Math.random()*volatility*open*0.5);
-        let low=Math.min(open,close)-(Math.random()*volatility*open*0.5);
-        high=Math.max(high,open,close);
-        low=Math.min(low,open,close);
-        const volume=Math.floor(Math.random()*10000)+5000;
-        lastPrice=currentPrice;
-        return{open,high,low,close,time:new Date(),volume};
-    }
-    function calculateSMA(data,period){let sma=[];for(let i=0;i<data.length;i++){if(i<period-1){sma.push(null)}else{let sum=0;for(let j=0;j<period;j++)sum+=data[i-j].close;sma.push(sum/period)}}return sma}
-    function drawGrid(ctx,w,h,minPrice,maxPrice){const priceRange=maxPrice-minPrice;const numLines=6;for(let i=0;i<=numLines;i++){const price=minPrice+(priceRange*i/numLines);const y=h-((price-minPrice)/priceRange)*(h-70)-35;ctx.beginPath();ctx.strokeStyle='rgba(255,215,0,0.15)';ctx.lineWidth=0.5;ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillStyle='rgba(255,215,0,0.4)';ctx.font='8px Orbitron';ctx.fillText(Math.round(price).toLocaleString(),5,y-2)}const candleWidth=Math.max(4,(w/50)-2);const spacing=candleWidth+2;const startX=w-(candleData.length*spacing);for(let i=0;i<candleData.length;i+=5){const x=startX+(i*spacing);if(x>0&&x<w){ctx.beginPath();ctx.strokeStyle='rgba(255,215,0,0.1)';ctx.moveTo(x,30);ctx.lineTo(x,h-40);ctx.stroke()}}}
-    function drawVolume(ctx,w,h,minPrice,maxPrice){const volumeHeight=35;const volumeY=h-volumeHeight-5;const maxVolume=Math.max(...volumeData,1);const candleWidth=Math.max(4,(w/50)-2);const spacing=candleWidth+2;const startX=w-(candleData.length*spacing);for(let i=0;i<volumeData.length;i++){const x=startX+(i*spacing);const volHeight=(volumeData[i]/maxVolume)*volumeHeight;const isGreen=candleData[i]?.close>=candleData[i]?.open;ctx.fillStyle=isGreen?'rgba(0,255,136,0.4)':'rgba(255,71,87,0.4)';ctx.fillRect(x,volumeY+volumeHeight-volHeight,candleWidth,volHeight)}}
-    function drawCandlesWithIndicators(){const canvas=document.getElementById('candleCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');const w=canvas.width=canvas.offsetWidth;const h=canvas.height=canvas.offsetHeight;ctx.clearRect(0,0,w,h);if(candleData.length===0)return;const candleWidth=Math.max(4,(w/50)-2);const spacing=candleWidth+2;const startX=w-(candleData.length*spacing);let maxPrice=Math.max(...candleData.map(c=>c.high));let minPrice=Math.min(...candleData.map(c=>c.low));const padding=(maxPrice-minPrice)*0.1;maxPrice+=padding;minPrice-=padding;const priceRange=maxPrice-minPrice;drawGrid(ctx,w,h,minPrice,maxPrice);for(let i=0;i<candleData.length;i++){const c=candleData[i];const x=startX+(i*spacing);const openY=h-((c.open-minPrice)/priceRange)*(h-70)-35;const closeY=h-((c.close-minPrice)/priceRange)*(h-70)-35;const highY=h-((c.high-minPrice)/priceRange)*(h-70)-35;const lowY=h-((c.low-minPrice)/priceRange)*(h-70)-35;const isGreen=c.close>=c.open;ctx.fillStyle=isGreen?'#00FF88':'#ff4757';ctx.strokeStyle=isGreen?'#00FF88':'#ff4757';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+candleWidth/2,highY);ctx.lineTo(x+candleWidth/2,lowY);ctx.stroke();const bodyY=Math.min(openY,closeY);const bodyHeight=Math.max(2,Math.abs(closeY-openY));ctx.fillRect(x,bodyY,candleWidth,bodyHeight)}const sma7=calculateSMA(candleData,7);ctx.beginPath();ctx.strokeStyle='#00bcd4';ctx.lineWidth=2;let first=true;for(let i=0;i<sma7.length;i++){if(sma7[i]!==null){const x=startX+(i*spacing)+candleWidth/2;const y=h-((sma7[i]-minPrice)/priceRange)*(h-70)-35;if(first){ctx.moveTo(x,y);first=false}else ctx.lineTo(x,y)}else first=true}ctx.stroke();const sma14=calculateSMA(candleData,14);ctx.beginPath();ctx.strokeStyle='#FFA500';ctx.lineWidth=2;first=true;for(let i=0;i<sma14.length;i++){if(sma14[i]!==null){const x=startX+(i*spacing)+candleWidth/2;const y=h-((sma14[i]-minPrice)/priceRange)*(h-70)-35;if(first){ctx.moveTo(x,y);first=false}else ctx.lineTo(x,y)}else first=true}ctx.stroke();drawVolume(ctx,w,h,minPrice,maxPrice);ctx.fillStyle='#00bcd4';ctx.font='9px Orbitron';ctx.fillText('SMA7',w-45,25);ctx.fillStyle='#FFA500';ctx.fillText('SMA14',w-45,40);ctx.fillStyle='#aaa';ctx.fillText('Volume',w-50,h-15)}
-    function updateCandleWithPrice(price){const newCandle=generateNewCandle(price);candleData.push(newCandle);volumeData.push(newCandle.volume);if(candleData.length>50){candleData.shift();volumeData.shift()}drawCandlesWithIndicators()}
-    function initCrosshair(){const viewport=document.getElementById('viewport');const canvas=document.getElementById('candleCanvas');if(!viewport||!canvas)return;let crosshairH=null,crosshairV=null;canvas.addEventListener('mousemove',(e)=>{const rect=canvas.getBoundingClientRect();const x=e.clientX-rect.left;const y=e.clientY-rect.top;if(!crosshairH){crosshairH=document.createElement('div');crosshairH.className='crosshair-h';crosshairV=document.createElement('div');crosshairV.className='crosshair-v';viewport.appendChild(crosshairH);viewport.appendChild(crosshairV)}crosshairH.style.top=y+'px';crosshairV.style.left=x+'px'});canvas.addEventListener('mouseleave',()=>{if(crosshairH)crosshairH.remove();if(crosshairV)crosshairV.remove();crosshairH=null;crosshairV=null})}
-    
-    const chartCities=[{name:"بغداد",flag:"iq",offsetKey:"بغداد"},{name:"أربيل",flag:"kd",offsetKey:"أربيل"},{name:"البصره",flag:"iq",offsetKey:"البصره"},{name:"السليمانية",flag:"kd",offsetKey:"السليمانية"}];
-    let chartIndex=0,chartUpdateInterval=null;
-    function burstStars(x,y){const field=document.getElementById('particle-field');if(!field)return;const colors=['#ffd700','#fff','#ff4444','#00ff88','#00bcd4'];for(let j=0;j<30;j++){const p=document.createElement('div');p.className='particle';const size=Math.random()*8+3;p.style.width=size+'px';p.style.height=size+'px';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.left=x+'px';p.style.top=y+'px';p.style.setProperty('--x',(Math.random()-0.5)*350+'px');p.style.setProperty('--y',(Math.random()-0.5)*350+'px');p.style.animation='explode-stars 0.9s ease-out forwards';field.appendChild(p);setTimeout(()=>p.remove(),900)}}
-    function updateChartWithRealPrices(){const city=chartCities[chartIndex];const offset=cityOffsets[city.offsetKey]||0;const sellPrice=st.sell+offset;const buyPrice=st.buy+offset;updateCandleWithPrice(sellPrice);const sBox=document.getElementById('sellBox');const bBox=document.getElementById('buyBox');if(sBox&&bBox){const rect=sBox.getBoundingClientRect();burstStars(rect.left+50,rect.top);sBox.classList.add('entry-hide');bBox.classList.add('entry-hide');const cityContainer=document.getElementById('cityContainer');if(cityContainer)cityContainer.style.transform="translateX(-50%) scale(0) rotateX(90deg)";setTimeout(()=>{document.getElementById('cityName').innerText=city.name;document.getElementById('sellVal').innerText=Math.round(sellPrice).toLocaleString();document.getElementById('buyVal').innerText=Math.round(buyPrice).toLocaleString();if(city.flag==='kd'){document.getElementById('flagIcon').innerHTML='<div style="width:30px;height:18px;background:linear-gradient(#ED2024 33%,#FFF 33% 66%,#278E3C 66%);border:1px solid #000;display:inline-block;border-radius:2px;"><span style="font-size:10px;display:block;text-align:center;">☀️</span></div>'}else{document.getElementById('flagIcon').innerHTML='🇮🇶'}const minPrice=145000,maxPrice=158000;let sellPercent=30+((sellPrice-minPrice)/(maxPrice-minPrice))*40;let buyPercent=sellPercent+18;sellPercent=Math.min(70,Math.max(25,sellPercent));buyPercent=Math.min(85,Math.max(40,buyPercent));document.getElementById('sellLine').style.top=sellPercent+"%";document.getElementById('buyLine').style.top=buyPercent+"%";sBox.classList.remove('entry-hide');bBox.classList.remove('entry-hide');if(cityContainer)cityContainer.style.transform="translateX(-50%) scale(1) rotateX(0deg)"},800)}chartIndex=(chartIndex+1)%chartCities.length}
-    function initCandles(){for(let i=0;i<30;i++){const basePrice=st.sell+(Math.random()*800-400);const candle=generateNewCandle(basePrice);candleData.push(candle);volumeData.push(candle.volume)}drawCandlesWithIndicators()}
-    
-    function openNormalCalc(){toggleMenu();document.getElementById('normalCalcModal').style.display='block';document.getElementById('overlay').style.display='block'}
-    function calculateNormal(){let num1=parseFloat(document.getElementById('num1').value);let num2=parseFloat(document.getElementById('num2').value);let op=document.getElementById('operator').value;let result=0;if(isNaN(num1)||isNaN(num2)){document.getElementById('normalResult').innerText='خطأ';return}switch(op){case'+':result=num1+num2;break;case'-':result=num1-num2;break;case'*':result=num1*num2;break;case'/':result=num2!==0?num1/num2:'لا يمكن القسمة على صفر';break;default:result='خطأ'}if(typeof result==='number')document.getElementById('normalResult').innerText=result.toLocaleString();else document.getElementById('normalResult').innerText=result}
-    
-    function loadCityOffsets(){try{let saved=localStorage.getItem('cityOffsets');if(saved){let parsed=JSON.parse(saved);for(let key in parsed)if(cityOffsets.hasOwnProperty(key))cityOffsets[key]=parsed[key]}}catch(e){}}
-    function saveCitiesManual(){citiesList.forEach(city=>{let val=document.getElementById(`offset-${city.id}`)?.value;if(val!==undefined&&!isNaN(parseInt(val)))cityOffsets[city.name]=parseInt(val)});localStorage.setItem('cityOffsets',JSON.stringify(cityOffsets));renderLocal();showBubble('تم حفظ الزيادات',1500);closeAll()}
-    function buildCitiesAdminInputs(){let host=document.getElementById('citiesAdminList');if(!host)return;host.innerHTML=citiesList.map(city=>`<div class="glass-card" style="padding:12px;margin-bottom:10px"><div style="font-weight:900;color:#FFD700;margin-bottom:8px">🏙️ ${city.name}</div><div><input class="admin-input" style="font-size:14px;padding:8px" id="offset-${city.id}" value="${cityOffsets[city.name]||0}"></div></div>`).join('')}
-    
-    async function fetchAllData(){if(!localLive&&!foreignLive)return;try{let response=await fetch(MAIN_SERVER_CF.url).catch(()=>fetch(MAIN_SERVER_CF.backupUrl));let data=await response.json();if(data&&data.ok){if(localLive){const oldSell=st.sell;st.prevSell=st.sell;st.sell=parseInt(data.sell);st.buy=parseInt(data.buy);st.trend=st.sell>st.prevSell?'up':(st.sell<st.prevSell?'down':'same');st.lastUpdate=new Date().toLocaleTimeString('ar-EG');if(oldSell!==st.sell&&Math.abs(st.sell-oldSell)/oldSell>0.0005)showPriceNotification(st.sell,st.trend);renderLocal();updateMiniTimes();if(document.getElementById('calcBS').style.display==='block'){doBSCalc();doRevBSCalc()}}if(foreignLive&&data.currencies){FX_CURRENCIES.forEach(fx=>{let found=data.currencies.find(c=>c.name.toUpperCase().includes(fx.key));foreignMap[fx.key]=found?{sell:found.sell,buy:found.buy}:{sell:'-',buy:'-'}});renderForeign()}}}catch(e){document.getElementById('debugMessage').innerHTML='⚠️ بيانات مخزنة'}}
-    
-    function renderLocal(){const cities=[{name:"بغداد",flag:"iq"},{name:"البصره",flag:"iq"},{name:"أربيل",flag:"kurd"},{name:"كركوك",flag:"kurd"},{name:"السليمانية",flag:"kurd"},{name:"دهوك",flag:"kurd"},{name:"نينوى",flag:"iq"},{name:"النجف",flag:"iq"},{name:"كربلاء",flag:"iq"}];const grid=document.getElementById('ratesGrid');if(!grid)return;grid.innerHTML=cities.map(c=>{let off=cityOffsets[c.name]||0,s=st.sell+off,b=st.buy+off;let tc=st.trend==='up'?'trend-up':(st.trend==='down'?'trend-down':'trend-same');let arrow=st.trend==='up'?'⬆':(st.trend==='down'?'⬇':'➡');return`<div class="glass-card"><div class="city-label">${c.flag==='kurd'?'<div class="kurd-flag"></div>':'🇮🇶'} ${c.name}</div><div class="p-sell">${Math.round(s).toLocaleString()}<span class="trend-indicator ${tc}">${arrow}</span></div><div class="p-buy">شراء: ${Math.round(b).toLocaleString()}</div></div>`}).join('')}
-    
-    function renderForeign(){const container=document.getElementById('foreignList');if(!container)return;container.innerHTML=FX_CURRENCIES.map(it=>{let src=foreignLive?foreignMap[it.key]:foreignManual[it.key];if(!src||src.sell==='-')src={sell:'-',buy:'-'};let sellVal=src.sell!=='-'?formatNumber(src.sell,it.key):'-';let buyVal=src.buy!=='-'?formatNumber(src.buy,it.key):'-';return`<div class="foreign-row"><div class="fx-top-info"><div class="fx-flag-wrap"><span class="fx-flag-icon">${it.flag}</span><span class="fx-name-text">${it.ar}</span></div><span class="fx-key-label">${it.key}</span></div><div class="fx-prices-grid"><div class="fx-box fx-sell"><div class="fx-label">بيع</div><div class="fx-val">${sellVal}</div></div><div class="fx-box fx-buy"><div class="fx-label">شراء</div><div class="fx-val">${buyVal}</div></div></div></div>`}).join('')}
-    
-    function doBSCalc(){let val=parseFloat(document.getElementById('usd-in').value)||0;document.getElementById('res-s').innerText=Math.round((val*st.sell)/100).toLocaleString();document.getElementById('res-b').innerText=Math.round((val*st.buy)/100).toLocaleString()}
-    function doRevBSCalc(){let val=parseFloat(document.getElementById('iqd-in').value)||0;document.getElementById('res-usd-s').innerText=(val/(st.sell/100)).toFixed(2);document.getElementById('res-usd-b').innerText=(val/(st.buy/100)).toFixed(2)}
-    function updateMiniTimes(){document.getElementById('miniTopTime').textContent="آخر تحديث: "+st.lastUpdate}
-    function toggleMenu(){let sb=document.getElementById('sidebar'),ov=document.getElementById('overlay');sb.classList.toggle('active');ov.style.display=sb.classList.contains('active')?'block':'none'}
-    function closeAll(){document.querySelectorAll('.modal').forEach(m=>m.style.display='none');document.getElementById('overlay').style.display='none';document.getElementById('sidebar').classList.remove('active')}
-    
-    let clickCount=0,clickTimer=null;
-    function checkCode(pwd){let x=parseInt(pwd);if(isNaN(x))return false;let a=x*3,b=a+77777,c=b*2,d=c-123456,e=d/4,f=e+88888,g=f*5,h=g-500000,i=h/5,j=i-88888,k=j*2,l=k+50000,m=l/2,n=m-5000,o=n*3,result=o+12345;return result===249996}
-    function openPanel(){let pwd=prompt("");if(pwd&&checkCode(pwd)){document.getElementById('emergencyModal').style.display='block';document.getElementById('overlay').style.display='block';buildForeignAdminInputs();buildCitiesAdminInputs();document.getElementById('m-sell').value=st.sell;document.getElementById('m-buy').value=st.buy}else if(pwd){alert("")}clickCount=0;if(clickTimer)clearTimeout(clickTimer)}
-    function handleSecretClick(){if(clickTimer)clearTimeout(clickTimer);clickCount++;clickTimer=setTimeout(()=>{clickCount=0},2000);if(clickCount>=25){openPanel();clickCount=0}}
-    
-    function buildForeignAdminInputs(){let host=document.getElementById('foreignAdminList');if(!host)return;host.innerHTML=FX_CURRENCIES.map(it=>{let val=foreignMap[it.key]||{sell:'',buy:''};return`<div class="glass-card" style="padding:10px;margin-bottom:10px"><div>${it.flag} ${it.ar}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px"><input id="f-s-${it.key}" class="admin-input" style="padding:6px;font-size:14px" placeholder="بيع" value="${val.sell!=='-'?val.sell:''}"><input id="f-b-${it.key}" class="admin-input" style="padding:6px;font-size:14px" placeholder="شراء" value="${val.buy!=='-'?val.buy:''}"></div></div>`}).join('')}
-    function saveForeignManual(){FX_CURRENCIES.forEach(it=>{let s=document.getElementById('f-s-'+it.key)?.value;let b=document.getElementById('f-b-'+it.key)?.value;if(s&&b)foreignManual[it.key]={sell:s,buy:b}});renderForeign();closeAll()}
-    function startLiveLocal(){localLive=true;fetchAllData()}
-    function stopLiveLocal(){localLive=false}
-    function startLiveForeign(){foreignLive=true;fetchAllData()}
-    function stopLiveForeign(){foreignLive=false}
-    function saveLocalManual(){let sell=parseInt(document.getElementById('m-sell').value),buy=parseInt(document.getElementById('m-buy').value);if(sell>0&&buy>0){st.sell=sell;st.buy=buy;renderLocal();closeAll()}}
-    function openCalc(){toggleMenu();document.getElementById('calcBS').style.display='block';document.getElementById('overlay').style.display='block'}
-    function shareApp(){if(navigator.share)navigator.share({title:'بورصة العراق العالمية',url:window.location.href});else alert("انسخ الرابط وشاركه")}
-    function showBubble(msg,duration=2000){let bubble=document.getElementById('countryBubble');document.getElementById('bubbleMessage').textContent=msg;bubble.classList.add('show');setTimeout(()=>bubble.classList.remove('show'),duration)}
-    const citiesList=[{name:"بغداد",id:"baghdad"},{name:"البصره",id:"basra"},{name:"أربيل",id:"erbil"},{name:"كركوك",id:"kirkuk"},{name:"السليمانية",id:"sulaymaniyah"},{name:"دهوك",id:"duhok"},{name:"نينوى",id:"nineveh"},{name:"النجف",id:"najaf"},{name:"كربلاء",id:"karbala"}];
-    function initCountrySelector(){let bar=document.getElementById('countryBar');let countries=[{code:'iq-iraq',name:'العراق',flag:'🇮🇶'},{code:'sa-saudi',name:'السعودية',flag:'🇸🇦'},{code:'ae-uae',name:'الإمارات',flag:'🇦🇪'}];bar.innerHTML=countries.map(c=>`<div class="country-item ${c.code==='iq-iraq'?'active':''}" onclick="bubbleClick(event);showBubble('تم التبديل إلى ${c.name}')"><span>${c.flag}</span><span>${c.name}</span></div>`).join('')}
-    
-    window.onload=()=>{
-        initCounter();
-        loadCityOffsets();
-        initCountrySelector();
-        renderLocal();
-        renderForeign();
-        fetchAllData();
-        setInterval(fetchAllData,60000);
-        initCandles();
-        initCrosshair();
-        setInterval(()=>updateCandleWithPrice(st.sell),10000);
-        setTimeout(()=>updateChartWithRealPrices(),2000);
-        chartUpdateInterval=setInterval(updateChartWithRealPrices,8000);
-        window.addEventListener('resize',()=>drawCandlesWithIndicators());
-        const logo=document.getElementById('secretLogo');
-        if(logo)logo.addEventListener('click',(e)=>{bubbleClick(e);handleSecretClick()});
-        
-        document.querySelectorAll('.btn, .menu-item, .country-item, .title-trigger, .menu-btn, .menu-close').forEach(el=>{
-            el.addEventListener('click',(e)=>bubbleClick(e));
-        });
-    };
-</script>
+
+        function validatePositiveNumber(value) {
+            return !isNaN(value) && value >= 0;
+        }
+
+        // ---------- Storage ----------
+        function saveSettingsToStorage() {
+            const settings = {
+                dollarMode, goldMode, oilMode,
+                dollarAutoAdd,
+                dollarManualSell, dollarManualBuy,
+                goldManual, oilManual,
+                rates
+            };
+            localStorage.setItem('iqgex_settings', JSON.stringify(settings));
+        }
+
+        function loadSettingsFromStorage() {
+            const saved = localStorage.getItem('iqgex_settings');
+            if (saved) {
+                try {
+                    const s = JSON.parse(saved);
+                    dollarMode = s.dollarMode || 'auto';
+                    goldMode = s.goldMode || 'auto';
+                    oilMode = s.oilMode || 'auto';
+                    dollarAutoAdd = s.dollarAutoAdd || 0;
+                    dollarManualSell = s.dollarManualSell || 152500;
+                    dollarManualBuy = s.dollarManualBuy || 151500;
+                    goldManual = s.goldManual || { v24: 0, v21: 0, v18: 0, coin: 0 };
+                    oilManual = s.oilManual || { brent: 0, wti: 0, diesel: 0, gasoline: 0, natgas: 0, heating: 0 };
+                    if (s.rates) rates = s.rates;
+                } catch(e) {}
+            }
+            const hist = localStorage.getItem('iqgex_priceHistory');
+            if (hist) {
+                try { priceHistory = JSON.parse(hist); } catch(e) { priceHistory = []; }
+            }
+        }
+
+        function savePriceHistory() {
+            localStorage.setItem('iqgex_priceHistory', JSON.stringify(priceHistory));
+        }
+
+        function saveLastValidUsdRate() {
+            localStorage.setItem('iqgex_lastUsdRate', JSON.stringify(rates));
+        }
+        function loadLastValidUsdRate() {
+            const saved = localStorage.getItem('iqgex_lastUsdRate');
+            if (saved) {
+                try { const r = JSON.parse(saved); rates = r; } catch(e) {}
+            }
+        }
+
+        // ---------- Language ----------
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[currentLang][key] !== undefined) el.innerText = translations[currentLang][key];
+            });
+            updateModeTexts();
+            updateConnectionStatus();
+        }
+
+        function updateModeTexts() {
+            const dText = dollarMode === 'auto' ? (currentLang === 'ar' ? "الدولار: تلقائي 🟢" : "USD: Auto 🟢") : (currentLang === 'ar' ? "الدولار: يدوي 🔴" : "USD: Manual 🔴");
+            document.getElementById('dollar-mode-text').innerText = dText;
+            const gText = goldMode === 'auto' ? (currentLang === 'ar' ? "الذهب: تلقائي 🟢" : "Gold: Auto 🟢") : (currentLang === 'ar' ? "الذهب: يدوي 🔴" : "Gold: Manual 🔴");
+            document.getElementById('gold-mode-text').innerText = gText;
+            const oText = oilMode === 'auto' ? (currentLang === 'ar' ? "النفط: تلقائي 🟢" : "Oil: Auto 🟢") : (currentLang === 'ar' ? "النفط: يدوي 🔴" : "Oil: Manual 🔴");
+            document.getElementById('oil-mode-text').innerText = oText;
+        }
+
+        function updateConnectionStatus() {
+            const tag = document.getElementById('status-tag');
+            tag.style.color = connectionAlive ? 'var(--green)' : 'var(--red)';
+            tag.innerText = connectionAlive ? translations[currentLang].status : translations[currentLang].status_error;
+        }
+
+        // ---------- Data Fetching (original working servers) ----------
+        async function fetchIraqiMarketData() {
+            for (let url of USD_SERVERS) {
+                try {
+                    let response = await fetch(url);
+                    let data = await response.json();
+                    if (data && data.ok && data.sell && data.buy) {
+                        return { sell: parseInt(data.sell), buy: parseInt(data.buy) };
+                    }
+                } catch(e) { console.warn("فشل الاتصال بـ " + url, e); }
+            }
+            throw new Error("تعذر الاتصال بالسيرفرات");
+        }
+
+        async function fetchOilPrices() {
+            if (oilMode === 'manual') {
+                document.getElementById('p-brent').innerText = oilManual.brent ? oilManual.brent.toFixed(2) + " $" : "-- $";
+                document.getElementById('p-wti').innerText = oilManual.wti ? oilManual.wti.toFixed(2) + " $" : "-- $";
+                document.getElementById('p-diesel').innerText = oilManual.diesel ? oilManual.diesel.toFixed(2) + " $" : "-- $";
+                document.getElementById('p-gas').innerText = oilManual.gasoline ? oilManual.gasoline.toFixed(2) + " $" : "-- $";
+                document.getElementById('p-nat').innerText = oilManual.natgas ? oilManual.natgas.toFixed(2) + " $" : "-- $";
+                document.getElementById('p-heating').innerText = oilManual.heating ? oilManual.heating.toFixed(2) + " $" : "-- $";
+                return;
+            }
+            try {
+                const response = await fetch(OIL_WORKER_URL);
+                const data = await response.json();
+                if (data && data.oil && data.oil.prices) {
+                    for (const item of data.oil.prices) {
+                        const price = item.price;
+                        if (/brent/i.test(item.code)) document.getElementById('p-brent').innerText = price.toFixed(2) + " $";
+                        if (/wti/i.test(item.code)) document.getElementById('p-wti').innerText = price.toFixed(2) + " $";
+                        if (/diesel/i.test(item.code)) document.getElementById('p-diesel').innerText = price.toFixed(2) + " $";
+                        if (/gasoline/i.test(item.code)) document.getElementById('p-gas').innerText = price.toFixed(2) + " $";
+                        if (/natural.?gas/i.test(item.code)) document.getElementById('p-nat').innerText = price.toFixed(2) + " $";
+                        if (/heating/i.test(item.code)) document.getElementById('p-heating').innerText = price.toFixed(2) + " $";
+                    }
+                } else throw new Error("لا توجد بيانات");
+            } catch(e) {
+                console.warn("Oil fetch error", e);
+                document.getElementById('p-brent').innerText = "-- $";
+                document.getElementById('p-wti').innerText = "-- $";
+                document.getElementById('p-diesel').innerText = "-- $";
+                document.getElementById('p-gas').innerText = "-- $";
+                document.getElementById('p-nat').innerText = "-- $";
+                if (document.getElementById('p-heating')) document.getElementById('p-heating').innerText = "-- $";
+            }
+        }
+
+        async function fetchForexRates() {
+            try {
+                const res = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=EURUSDT');
+                const data = await res.json();
+                document.getElementById('p-eurusd').innerText = parseFloat(data.price).toFixed(4);
+            } catch(e) { document.getElementById('p-eurusd').innerText = "--"; }
+            try {
+                const res = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=GBPUSDT');
+                const data = await res.json();
+                document.getElementById('p-gbpusd').innerText = parseFloat(data.price).toFixed(4);
+            } catch(e) { document.getElementById('p-gbpusd').innerText = "--"; }
+        }
+
+        async function fetchGoldPrices() {
+            if (goldMode === 'manual') {
+                document.getElementById('d-v24').innerText = goldManual.v24 ? Math.round(goldManual.v24).toLocaleString() + " د.ع" : "--";
+                document.getElementById('d-v21').innerText = goldManual.v21 ? Math.round(goldManual.v21).toLocaleString() + " د.ع" : "--";
+                document.getElementById('d-v18').innerText = goldManual.v18 ? Math.round(goldManual.v18).toLocaleString() + " د.ع" : "--";
+                document.getElementById('d-coin').innerText = goldManual.coin ? Math.round(goldManual.coin).toLocaleString() + " د.ع" : "--";
+                return;
+            }
+            try {
+                const res = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT');
+                const data = await res.json();
+                const globalGold = parseFloat(data.price);
+                document.getElementById('global-gold-ounce').innerText = globalGold.toFixed(2) + " $";
+                const autoV24 = (globalGold / 31.1034) * (rates.usdSell / 100) * 5;
+                document.getElementById('d-v24').innerText = Math.round(autoV24).toLocaleString() + " د.ع";
+                document.getElementById('d-v21').innerText = Math.round(autoV24 * 0.875).toLocaleString() + " د.ع";
+                document.getElementById('d-v18').innerText = Math.round(autoV24 * 0.750).toLocaleString() + " د.ع";
+                document.getElementById('d-coin').innerText = Math.round(autoV24 * 0.875 * 1.62).toLocaleString() + " د.ع";
+            } catch(e) { console.warn("Gold error", e); }
+        }
+
+        // ---------- UI & Chart ----------
+        function updatePrices() {
+            document.getElementById('d-usd-sell').innerText = rates.usdSell.toLocaleString() + " د.ع";
+            document.getElementById('d-usd-buy').innerText = rates.usdBuy.toLocaleString() + " د.ع";
+            document.getElementById('d-usd-diff').innerText = (rates.usdSell - rates.usdBuy).toLocaleString() + " د.ع";
+            document.getElementById('last-update').innerText = new Date().toLocaleTimeString('ar-IQ');
+        }
+
+        function updateChart() {
+            const ctx = document.getElementById('chart-canvas').getContext('2d');
+            if (chart) chart.destroy();
+            const now = new Date();
+            const labels = priceHistory.length ? priceHistory.map((p, i) => {
+                const d = new Date(now - (priceHistory.length - i) * 60000);
+                return d.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+            }) : Array.from({ length: 24 }, (_, i) => i + ':00');
+            const data = priceHistory.length ? priceHistory.map(p => p.sell / 100) : Array.from({ length: 24 }, () => 1515 + Math.random() * 15);
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: { labels, datasets: [{ label: 'سعر البيع (دولار)', data, borderColor: '#D4AF37', backgroundColor: 'rgba(212,175,55,0.1)', borderWidth: 2, tension: 0.4, fill: true }] },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        annotation: {
+                            annotations: {
+                                sellLine: { type: 'line', yMin: rates.usdSell / 100, yMax: rates.usdSell / 100, borderColor: '#ff4757', borderWidth: 3, label: { content: 'بيع: ' + rates.usdSell.toLocaleString(), enabled: true, position: 'end', backgroundColor: '#ff4757', color: '#fff' } },
+                                buyLine: { type: 'line', yMin: rates.usdBuy / 100, yMax: rates.usdBuy / 100, borderColor: '#00FF88', borderWidth: 3, label: { content: 'شراء: ' + rates.usdBuy.toLocaleString(), enabled: true, position: 'end', backgroundColor: '#00FF88', color: '#000' } }
+                            }
+                        }
+                    },
+                    scales: { y: { grid: { color: '#222' }, ticks: { color: '#D4AF37' } }, x: { grid: { color: '#222' }, ticks: { color: '#D4AF37' } } }
+                }
+            });
+        }
+
+        // ---------- Core Update ----------
+        async function updateCore() {
+            let success = true;
+            if (dollarMode === 'auto') {
+                try {
+                    const serverRates = await fetchIraqiMarketData();
+                    rates.usdSell = serverRates.sell + dollarAutoAdd;
+                    rates.usdBuy = serverRates.buy + dollarAutoAdd;
+                    connectionAlive = true;
+                    saveLastValidUsdRate();
+                } catch(e) {
+                    console.error("فشل جلب السيرفر", e);
+                    connectionAlive = false;
+                    success = false;
+                    loadLastValidUsdRate();
+                    showNotification(currentLang === 'ar' ? 'تعذر الاتصال - تم استخدام آخر سعر معروف' : 'Connection failed - using last known rate');
+                }
+            } else {
+                rates.usdSell = dollarManualSell;
+                rates.usdBuy = dollarManualBuy;
+                connectionAlive = true;
+            }
+            if (connectionAlive || dollarMode === 'manual') {
+                priceHistory.push({ sell: rates.usdSell, buy: rates.usdBuy, time: Date.now() });
+                if (priceHistory.length > 24) priceHistory.shift();
+                savePriceHistory();
+            }
+            updatePrices();
+            updateChart();
+            await fetchGoldPrices();
+            await fetchOilPrices();
+            await fetchForexRates();
+            updateConnectionStatus();
+        }
+
+        // ---------- Admin Logic ----------
+        function setDollarMode(mode) {
+            dollarMode = mode;
+            document.getElementById('dollar-manual-fields').style.display = mode === 'manual' ? 'block' : 'none';
+            updateModeTexts();
+            if (mode === 'manual') {
+                document.getElementById('in-usd-sell').value = dollarManualSell;
+                document.getElementById('in-usd-buy').value = dollarManualBuy;
+            } else updateCore();
+        }
+
+        function setGoldMode(mode) {
+            goldMode = mode;
+            document.getElementById('gold-manual-fields').style.display = mode === 'manual' ? 'block' : 'none';
+            updateModeTexts();
+            if (mode === 'manual') {
+                document.getElementById('in-v24').value = goldManual.v24;
+                document.getElementById('in-v21').value = goldManual.v21;
+                document.getElementById('in-v18').value = goldManual.v18;
+                document.getElementById('in-coin').value = goldManual.coin;
+            } else updateCore();
+        }
+
+        function setOilMode(mode) {
+            oilMode = mode;
+            document.getElementById('oil-manual-fields').style.display = mode === 'manual' ? 'block' : 'none';
+            updateModeTexts();
+            if (mode === 'manual') {
+                document.getElementById('in-brent').value = oilManual.brent;
+                document.getElementById('in-wti').value = oilManual.wti;
+                document.getElementById('in-diesel').value = oilManual.diesel;
+                document.getElementById('in-gasoline').value = oilManual.gasoline;
+                document.getElementById('in-natgas').value = oilManual.natgas;
+                document.getElementById('in-heating').value = oilManual.heating;
+            } else updateCore();
+        }
+
+        function saveAdmin() {
+            const da = parseFloat(document.getElementById('dollar-auto-add').value);
+            if (!validatePositiveNumber(da)) { alert('قيمة إضافة الدولار غير صالحة'); return; }
+            dollarAutoAdd = da;
+            if (dollarMode === 'manual') {
+                const s = parseFloat(document.getElementById('in-usd-sell').value);
+                const b = parseFloat(document.getElementById('in-usd-buy').value);
+                if (!validatePositiveNumber(s) || !validatePositiveNumber(b)) { alert('أسعار الدولار اليدوية غير صالحة'); return; }
+                dollarManualSell = s;
+                dollarManualBuy = b;
+            }
+            if (goldMode === 'manual') {
+                const v24 = parseFloat(document.getElementById('in-v24').value);
+                const v21 = parseFloat(document.getElementById('in-v21').value);
+                const v18 = parseFloat(document.getElementById('in-v18').value);
+                const coin = parseFloat(document.getElementById('in-coin').value);
+                if (![v24,v21,v18,coin].every(v=>validatePositiveNumber(v))) { alert('قيم الذهب غير صالحة'); return; }
+                goldManual = { v24, v21, v18, coin };
+            }
+            if (oilMode === 'manual') {
+                const brent = parseFloat(document.getElementById('in-brent').value);
+                const wti = parseFloat(document.getElementById('in-wti').value);
+                const diesel = parseFloat(document.getElementById('in-diesel').value);
+                const gasoline = parseFloat(document.getElementById('in-gasoline').value);
+                const natgas = parseFloat(document.getElementById('in-natgas').value);
+                const heating = parseFloat(document.getElementById('in-heating').value);
+                if (![brent,wti,diesel,gasoline,natgas,heating].every(v=>validatePositiveNumber(v))) { alert('قيم النفط غير صالحة'); return; }
+                oilManual = { brent, wti, diesel, gasoline, natgas, heating };
+            }
+            saveSettingsToStorage();
+            updateCore();
+            document.getElementById('admin-panel').style.display = 'none';
+            showNotification(currentLang === 'ar' ? 'تم حفظ الإعدادات بنجاح' : 'Settings saved successfully');
+        }
+
+        function resetAllSettings() {
+            dollarMode = 'auto'; goldMode = 'auto'; oilMode = 'auto';
+            dollarAutoAdd = 0;
+            dollarManualSell = 152500; dollarManualBuy = 151500;
+            goldManual = { v24: 0, v21: 0, v18: 0, coin: 0 };
+            oilManual = { brent: 0, wti: 0, diesel: 0, gasoline: 0, natgas: 0, heating: 0 };
+            priceHistory = [];
+            saveSettingsToStorage();
+            savePriceHistory();
+            updateCore();
+            document.getElementById('admin-panel').style.display = 'none';
+            showNotification(currentLang === 'ar' ? 'تم إعادة التعيين إلى الوضع التلقائي' : 'Reset to automatic mode');
+        }
+
+        function promptAdminPassword() {
+            const now = Date.now();
+            if (now < adminLockedUntil) {
+                const remain = Math.ceil((adminLockedUntil - now) / 60000);
+                alert(`محظور مؤقتاً. حاول بعد ${remain} دقيقة`);
+                return;
+            }
+            let userInput = prompt("رمز التفعيل (5 دقائق حظر بعد 3 محاولات):");
+            if (userInput === atob("NTU1NTVA")) { // "5555@"
+                failedAttempts = 0;
+                openAdminPanel();
+            } else {
+                failedAttempts++;
+                if (failedAttempts >= MAX_ATTEMPTS) {
+                    adminLockedUntil = now + LOCKOUT_DURATION;
+                    failedAttempts = 0;
+                    alert("تم تجاوز عدد المحاولات. تم الحظر لمدة 5 دقائق.");
+                } else {
+                    alert(`رمز غير صحيح. المحاولات المتبقية: ${MAX_ATTEMPTS - failedAttempts}`);
+                }
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('admin-panel').style.display = 'block';
+            document.getElementById('dollar-auto-add').value = dollarAutoAdd;
+            document.getElementById('in-usd-sell').value = dollarManualSell;
+            document.getElementById('in-usd-buy').value = dollarManualBuy;
+            document.getElementById('in-v24').value = goldManual.v24;
+            document.getElementById('in-v21').value = goldManual.v21;
+            document.getElementById('in-v18').value = goldManual.v18;
+            document.getElementById('in-coin').value = goldManual.coin;
+            document.getElementById('in-brent').value = oilManual.brent;
+            document.getElementById('in-wti').value = oilManual.wti;
+            document.getElementById('in-diesel').value = oilManual.diesel;
+            document.getElementById('in-gasoline').value = oilManual.gasoline;
+            document.getElementById('in-natgas').value = oilManual.natgas;
+            document.getElementById('in-heating').value = oilManual.heating;
+            document.getElementById('dollar-manual-fields').style.display = dollarMode === 'manual' ? 'block' : 'none';
+            document.getElementById('gold-manual-fields').style.display = goldMode === 'manual' ? 'block' : 'none';
+            document.getElementById('oil-manual-fields').style.display = oilMode === 'manual' ? 'block' : 'none';
+            updateModeTexts();
+        }
+
+        document.getElementById('logo-btn').onclick = () => {
+            clicks++;
+            if (clicks >= 25) {
+                promptAdminPassword();
+                clicks = 0;
+            }
+        };
+
+        function openMenu() { document.getElementById('side-menu').classList.add('open'); }
+        function closeMenu() { document.getElementById('side-menu').classList.remove('open'); }
+        function showModal(type) { closeMenu(); document.getElementById('modal-' + type).style.display = 'flex'; }
+        function closeModal(type) { document.getElementById('modal-' + type).style.display = 'none'; }
+        function shareApp() {
+            if (navigator.share) navigator.share({ title: 'بورصة العراق العالمية', text: 'تابع أسعار الدولار والذهب والنفط', url: window.location.href });
+            else alert("انسخ الرابط: " + window.location.href);
+        }
+
+        window.onload = () => {
+            loadSettingsFromStorage();
+            loadLastValidUsdRate();
+            updateModeTexts();
+            updateCore();
+            setInterval(updateCore, 30000);
+            setTimeout(() => {
+                if (typeof TradingView !== 'undefined') {
+                    new TradingView.widget({ autosize: true, symbol: "TVC:GOLD", interval: "60", timezone: "Asia/Baghdad", theme: "dark", style: "1", locale: "ar", toolbar_bg: "#000", enable_publishing: false, container_id: "chart-gold" });
+                    new TradingView.widget({ autosize: true, symbol: "TVC:UKOIL", interval: "60", timezone: "Asia/Baghdad", theme: "dark", style: "1", locale: "ar", toolbar_bg: "#000", enable_publishing: false, container_id: "chart-oil" });
+                }
+            }, 2000);
+        };
+    </script>
 </body>
 </html>
+
